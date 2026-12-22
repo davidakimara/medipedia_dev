@@ -62,7 +62,7 @@ export const registerSchema = z
     fullName: z.string().trim().min(1).max(60),
     username: usernameSchema.optional(),
     privacyAccepted: z.literal(true, {
-      errorMap: () => ({ message: "You must accept the Privacy Policy to register." }),
+      error: "You must accept the Privacy Policy to register."
     }),
     policyVersion: z.string().trim().min(1).max(32),
     next: z.string().optional(),
